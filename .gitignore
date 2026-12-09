@@ -1,0 +1,18 @@
+# Local secrets / environment
+.env
+.env.*
+!.env.example
+*.pgpass
+pgpass.conf
+# Local/editor and generated files
+.vscode/
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+*.backup
+*.zip
+# Power BI temporary/local files (final .pbix is intentionally not ignored)
+*.pbix.tmp
+**/.pbi/cache.abf
+**/.pbi/localSettings.json
