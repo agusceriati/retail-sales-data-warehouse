@@ -4,9 +4,13 @@ An end-to-end portfolio project for retail sales analytics using PostgreSQL, SQL
 
 ## Project status
 
-- Development warehouse: loaded and validated; continuous date dimension implemented.
-- SQL build scripts and documentation: refactored for a clean build; fresh PostgreSQL execution pending.
-- Power BI: semantic model and reports planned; implementation and testing pending.
+- **PostgreSQL Data Warehouse:** completed and validated.
+- **Dimensional Modeling:** star schema implemented with three dimensions and one fact table.
+- **Data Quality:** all validation checks successfully passed.
+- **SQL Analytics:** completed, including business KPIs and advanced analytical queries.
+- **Reproducibility:** successfully rebuilt and validated in a separate PostgreSQL 18 database (`retail_sales_dw_test`).
+- **Technical Documentation:** completed for the SQL and Data Warehouse layers.
+- **Power BI:** semantic modeling and dashboard development in progress.
 
 ## Business objective
 
@@ -77,16 +81,42 @@ Adjust host/user/database to your environment. The test database must exist and 
 
 Expected clean-build table counts: staging 1,000; customer 1,000; product 3; date 731; fact 1,000; view 1,000. New surrogate key values may differ from the original database without affecting analytical results.
 
-## Validation evidence
+## Data Quality and Reproducibility
 
-The following screenshots are from the existing development warehouse, not the fresh-build test.
+The data warehouse was successfully rebuilt from scratch in a separate PostgreSQL 18 database (`retail_sales_dw_test`) using the SQL scripts and ingestion procedure provided in this repository.
+
+### Validation results
+
+| Database Object | Expected Rows | Actual Rows | Status |
+|---|---:|---:|---|
+| stg_retail_sales | 1,000 | 1,000 | PASS |
+| dim_customer | 1,000 | 1,000 | PASS |
+| dim_product | 3 | 3 | PASS |
+| dim_date | 731 | 731 | PASS |
+| fact_sales | 1,000 | 1,000 | PASS |
+| vw_sales_analysis | 1,000 | 1,000 | PASS |
+
+All automated data quality checks were successfully executed.
+
+**Validation status: PASSED**
+
+### Validation evidence
+
+#### Business KPI validation
 
 ![Business KPIs](screenshots/02_business_kpis.png)
 
+#### Continuous calendar dimension
+
 ![Continuous calendar](screenshots/04_calendar_after.png)
+
+#### Sales reconciliation
 
 ![Sales unchanged after calendar expansion](screenshots/05_sales_after.png)
 
+#### Clean-build reproducibility test
+
+![Reproducibility Test](screenshots/06_reproducibility_test.png)
 ## Repository structure
 
 ```text
